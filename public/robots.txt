@@ -2,5 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-# Update domain once final production custom domain is confirmed
-Sitemap: https://pmdrivein.pages.dev/sitemap.xml
+Sitemap: https://pmdrivein.in/sitemap.xml

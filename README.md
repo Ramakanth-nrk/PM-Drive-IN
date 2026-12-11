@@ -55,6 +55,21 @@ npm run preview
 
 The production build outputs minified, tree-shaken, content-hashed assets to `dist/`.
 
+## Netlify Deployment
+
+1. Push this repository to GitHub/GitLab.
+2. In **Netlify → Add new site → Import an existing project**:
+   - `netlify.toml` automatically configures:
+     - **Build command:** `npm run build`
+     - **Publish directory:** `dist`
+     - **Functions directory:** `netlify/functions` (proxies `/api/google-reviews` to `/.netlify/functions/google-reviews`)
+     - **SPA fallback:** `/*` → `/index.html` (`200`)
+3. **Environment Variables (Site configuration → Environment variables):**
+   - `GOOGLE_PLACES_API_KEY`: Optional Google Places API (New) key (server-side only — never prefix with `VITE_`) to stream live Google reviews through `netlify/functions/google-reviews.ts`.
+   - `VITE_GOOGLE_REVIEWS_WIDGET_URL`: Optional JSON endpoint for a compliant third-party Google Reviews widget if displaying more than 5 reviews.
+4. **Custom Domain SEO Update:**
+   - Replace `https://pmdrivein.netlify.app` in `index.html`, `public/robots.txt`, and `public/sitemap.xml` once your final custom domain is connected.
+
 ## Cloudflare Pages Deployment
 
 1. Push this repository to GitHub/GitLab.
@@ -66,7 +81,7 @@ The production build outputs minified, tree-shaken, content-hashed assets to `di
    - `GOOGLE_PLACES_API_KEY`: Optional Google Places API (New) key to stream live Google reviews through `functions/api/google-reviews.ts`.
    - `VITE_GOOGLE_REVIEWS_WIDGET_URL`: Optional JSON endpoint for a compliant third-party Google Reviews widget if displaying more than 5 reviews.
 4. **Custom Domain SEO Update:**
-   - Replace `https://pmdrivein.pages.dev` in `public/robots.txt` and `public/sitemap.xml` once your final custom domain is connected.
+   - Replace `https://pmdrivein.netlify.app` in `index.html`, `public/robots.txt`, and `public/sitemap.xml` once your final custom domain is connected.
 
 ## Architecture & Known Limitations
 

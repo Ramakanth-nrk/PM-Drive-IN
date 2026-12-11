@@ -19,8 +19,9 @@ dist-ssr
 !.env.example
 .dev.vars
 
-# Cloudflare Wrangler
+# Cloudflare Wrangler & Netlify
 .wrangler
+.netlify
 
 # Editor directories and files
 .vscode/*
