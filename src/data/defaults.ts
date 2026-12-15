@@ -224,7 +224,7 @@ export const TIME_SLOTS = [
 
 // Editable Proprietor's Message configuration (message treated as draft for proprietor approval)
 export const PROPRIETOR_CONFIG: ProprietorConfig = {
-  sectionLabel: 'A MESSAGE FROM OUR PROPRIETOR',
+  sectionLabel: 'A MESSAGE FROM OUR FOUNDERS',
   heading: 'The Vision Behind PM Drive-In',
   message:
     "PM Drive-In is more than just a place to play and eat. It's a place to connect, celebrate and create lasting memories with your loved ones. Our vision is to bring sports, food and entertainment together, creating a welcoming destination for everyone in Medak.",
@@ -232,4 +232,19 @@ export const PROPRIETOR_CONFIG: ProprietorConfig = {
   name: 'Gaddam Saketh Guptha',
   designation: 'Proprietor, PM Drive-In',
   location: 'Medak, Telangana',
+  proprietors: [
+    {
+      photo: '/images/proprietor.jpg',
+      name: 'Gaddam Saketh Guptha',
+      designation: 'FOUNDER, PM Drive-In',
+      location: 'Medak, Telangana',
+    },
+    {
+      photo: '/images/proprietor-dhanush.jpg',
+      name: 'Gaddam Dhanush Guptha',
+      designation: 'CO-FOUNDER, PM Drive-In',
+      location: 'Medak, Telangana',
+    },
+  ],
 };
+

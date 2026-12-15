@@ -77,6 +77,13 @@ export interface GoogleReviewsResponse {
   message?: string;
 }
 
+export interface ProprietorProfile {
+  photo: string;
+  name: string;
+  designation: string;
+  location: string;
+}
+
 export interface ProprietorConfig {
   sectionLabel: string;
   heading: string;
@@ -85,5 +92,6 @@ export interface ProprietorConfig {
   name: string;
   designation: string;
   location: string;
+  proprietors?: ProprietorProfile[];
 }
 

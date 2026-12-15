@@ -1,15 +1,52 @@
 import React from 'react';
 import { MapPin, Quote } from 'lucide-react';
 import { PROPRIETOR_CONFIG } from '../data/defaults';
-import type { ProprietorConfig } from '../types';
+import type { ProprietorConfig, ProprietorProfile } from '../types';
 
 interface ProprietorMessageProps {
   config?: ProprietorConfig;
 }
 
+const ProprietorProfileCard: React.FC<{ profile: ProprietorProfile }> = ({ profile }) => (
+  <div className="flex items-center justify-center gap-5 sm:gap-6">
+    <div className="h-32 w-32 sm:h-36 sm:w-36 shrink-0 overflow-hidden rounded-full border-2 border-[#FF8A00] bg-[#090B0D] shadow-lg shadow-black/50">
+      <img
+        src={profile.photo}
+        alt={`${profile.name} — ${profile.designation}`}
+        loading="lazy"
+        className="h-full w-full object-cover object-center"
+      />
+    </div>
+
+    <div className="text-left">
+      <p className="font-display text-base sm:text-lg font-bold text-white">
+        {profile.name}
+      </p>
+      <p className="mt-0.5 text-xs sm:text-sm font-semibold text-[#FF8A00]">
+        {profile.designation}
+      </p>
+      <p className="mt-1 inline-flex items-center gap-1 text-xs text-[#B0B0B0]">
+        <MapPin className="h-3.5 w-3.5 text-[#FF8A00]" aria-hidden="true" />
+        <span>{profile.location}</span>
+      </p>
+    </div>
+  </div>
+);
+
 export const ProprietorMessage: React.FC<ProprietorMessageProps> = ({
   config = PROPRIETOR_CONFIG,
 }) => {
+  const profiles: ProprietorProfile[] = config.proprietors?.length
+    ? config.proprietors
+    : [
+      {
+        photo: config.photo,
+        name: config.name,
+        designation: config.designation,
+        location: config.location,
+      },
+    ];
+
   return (
     <section
       id="proprietor-message"
@@ -47,29 +84,17 @@ export const ProprietorMessage: React.FC<ProprietorMessageProps> = ({
         {/* Subtle Horizontal Divider */}
         <div className="mx-auto my-6 h-px w-full max-w-md bg-white/10" aria-hidden="true" />
 
-        {/* Proprietor Details Below Divider (Photo side-by-side with details) */}
-        <div className="flex items-center justify-center gap-5 sm:gap-6">
-          <div className="h-32 w-32 sm:h-36 sm:w-36 shrink-0 overflow-hidden rounded-full border-2 border-[#FF8A00] bg-[#090B0D] shadow-lg shadow-black/50">
-            <img
-              src={config.photo}
-              alt={`${config.name} — ${config.designation}`}
-              loading="lazy"
-              className="h-full w-full object-cover object-center"
-            />
-          </div>
-
-          <div className="text-left">
-            <p className="font-display text-base sm:text-lg font-bold text-white">
-              {config.name}
-            </p>
-            <p className="mt-0.5 text-xs sm:text-sm font-semibold text-[#FF8A00]">
-              {config.designation}
-            </p>
-            <p className="mt-1 inline-flex items-center gap-1 text-xs text-[#B0B0B0]">
-              <MapPin className="h-3.5 w-3.5 text-[#FF8A00]" aria-hidden="true" />
-              <span>{config.location}</span>
-            </p>
-          </div>
+        {/* Proprietor Profiles Below Divider (Side-by-side on desktop, stacked on mobile) */}
+        <div
+          className={
+            profiles.length > 1
+              ? 'mx-auto grid max-w-3xl grid-cols-1 md:grid-cols-2 gap-8 items-center justify-items-center'
+              : 'flex justify-center'
+          }
+        >
+          {profiles.map((profile) => (
+            <ProprietorProfileCard key={profile.name} profile={profile} />
+          ))}
         </div>
       </div>
     </section>
